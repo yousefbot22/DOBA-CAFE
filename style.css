@@ -1,35 +1,48 @@
-/* style.css — DOBA CAFE بألوان أفتح وأنيقة */
+/* DOBA CAFE — تخطيط كروت بعمودين، بألوان DOBA الأصلية */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+:root {
+  /* ألوان DOBA فقط: بني غامق، كريمي، ودرجات البيج/الذهبي */
+  --bg: #1a1612;
+  --card: #f5ede3;
+  --card-title: #e8d4be;
+  --accent: #b8956e;
+  --accent-dark: #8b735a;
+  --ink: #2f261e;
+  --muted: #6b5743;
+  --line: #d4b99a;
+  --cream: #f5ede3;
+  --cream-soft: #efe0d0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #1a1612;  /* بني غامق لكن أفتح من قبل */
-  font-family: 'Cairo', sans-serif;
-  color: #f5ede3;
-  padding: 20px 16px 40px;
-  min-height: 100vh;
   position: relative;
-  line-height: 1.5;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 22px 14px 36px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+  line-height: 1.35;
   direction: rtl;
 }
 
-/* رسومات الخلفية - ثابتة طول الوقت */
+/* رسومات DOBA ثابتة وخفيفة في الخلفية */
 .bg {
   position: fixed;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.08;
+  opacity: 0.07;
   filter: brightness(1.2);
-}
-
-.cup {
-  bottom: 30px;
-  left: 30px;
-  width: 300px;
-  transform: rotate(-12deg);
 }
 
 .beans {
@@ -41,142 +54,300 @@ body {
 
 .smoke {
   bottom: 80px;
-  right: 80px;
+  left: 80px;
   width: 400px;
-  transform: scaleX(-1);
-  opacity: 0.06;
+  opacity: 0.05;
 }
 
 .container {
-  max-width: 1450px;
-  margin: 0 auto;
   position: relative;
-  z-index: 5;
+  z-index: 1;
+  width: min(100%, 1120px);
+  margin: 0 auto;
 }
 
-/* العنوان الرئيسي */
+/* عنوان DOBA بشكل هادي ومتباعد الحروف */
 .title {
+  padding: 8px 22px 30px;
   text-align: center;
-  margin-bottom: 48px;
+  color: var(--cream);
 }
 
 .title span {
   display: block;
-  font-size: 1.9rem;
-  letter-spacing: 12px;
-  font-weight: 300;
   color: #d4b99a;
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 10px;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
 .title h1 {
-  font-size: 4rem;
-  font-weight: 700;
-  color: #efe0d0;
-  text-shadow: 0 0 15px rgba(200, 160, 120, 0.3);
-  margin-top: -10px;
-  border-bottom: 2px solid #8b735a;
-  display: inline-block;
-  padding: 0 30px 18px;
+  margin-top: 6px;
+  color: var(--cream-soft);
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
   letter-spacing: 6px;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
-/* شبكة الأعمدة */
-.menu-grid {
+/* صفحات المنيو: عمودان */
+.menu-page {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
   align-items: start;
+  padding: 0 22px 54px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(212, 185, 154, 0.35);
+}
+
+.menu-page:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 0;
 }
 
 .menu-col {
-  background: rgba(45, 35, 28, 0.75);  /* أفتح من قبل */
-  backdrop-filter: blur(4px);
-  padding: 26px 20px;
-  border-radius: 36px;
-  border: 1px solid #6b5743;
-  box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
-  transition: all 0.2s;
-}
-
-/* عنوان القسم */
-.section-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #e8d4be;
-  border-right: 6px solid #b8956e;
-  padding-right: 20px;
-  margin-bottom: 18px;
-  letter-spacing: 1px;
-}
-
-.sub-title {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #d4bb9f;
-  margin: 20px 0 12px 0;
-  border-bottom: 1px dashed #7a6550;
-  padding-bottom: 6px;
-}
-
-/* صف المنتج */
-.item {
+  min-width: 0;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 9px 6px;
-  border-bottom: 1px dotted #6b5a48;
-  font-size: 1.25rem;
-  font-weight: 400;
-  color: #f8ede0;
+  flex-direction: column;
+  gap: 13px;
 }
 
-.item span:first-child {
-  font-weight: 500;
+/* كل قسم كارت مستقل بزوايا حادة */
+.section {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 0 2px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  isolation: isolate;
 }
 
-.item span:last-child {
+/* علامة مائية من رسمة كوب DOBA داخل كل كارت */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55%;
+  height: 65%;
+  background-image: url('assets/cup.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.card-title,
+.price-header,
+.menu-item {
+  position: relative;
+  z-index: 1;
+}
+
+/* شريط عنوان القسم في المنتصف */
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 5px 8px 6px;
+  background: var(--card-title);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+  font-size: 19px;
   font-weight: 700;
-  color: #e6c8a8;
-  background: #2f261e;
-  padding: 2px 14px;
-  border-radius: 40px;
-  font-size: 1.2rem;
-  border: 1px solid #9a8167;
-}
-
-.flavor-note span:first-child {
-  font-size: 1.1rem;
-  font-weight: 300;
-  color: #cdb59e;
-  padding-right: 20px;
-}
-
-.flavor-note span:last-child {
-  display: none;
-}
-
-/* تذييل */
-.footer-note {
-  margin-top: 50px;
+  letter-spacing: 0;
+  line-height: 1.25;
   text-align: center;
-  color: #b8a088;
-  font-size: 1.1rem;
-  letter-spacing: 2px;
-  border-top: 1px solid #5f4d39;
-  padding-top: 28px;
 }
 
-/* تجاوب */
-@media (max-width: 1000px) {
-  .menu-grid {
-    grid-template-columns: repeat(2, 1fr);
+/* شريط الصنف/السعر */
+.price-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  align-items: center;
+  min-height: 20px;
+  padding: 2px 10px 3px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: 'Cairo', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.price-header span:first-child {
+  text-align: right;
+}
+
+/* صفوف المنيو المدمجة */
+.menu-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(139, 115, 90, 0.18);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.menu-item:nth-child(even) {
+  background: rgba(184, 149, 110, 0.15);
+}
+
+.menu-item:last-child {
+  border-bottom: 0;
+}
+
+.menu-item:hover {
+  background: rgba(184, 149, 110, 0.28);
+}
+
+.menu-item > span:first-child {
+  display: block;
+  min-width: 0;
+  padding-left: 6px;
+  text-align: right;
+}
+
+/* السعر في عمود ثابت، من غير كبسولة */
+.menu-item > span:last-child {
+  justify-self: center;
+  width: 100%;
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+/* التذييل */
+.footer-note {
+  margin: 12px 22px 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(212, 185, 154, 0.35);
+  color: #d4b99a;
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* تابلت */
+@media (max-width: 760px) {
+  body {
+    padding: 16px 9px 26px;
   }
-  .title h1 { font-size: 3rem; }
+
+  .title {
+    padding-right: 8px;
+    padding-left: 8px;
+    padding-bottom: 24px;
+  }
+
+  .title span {
+    font-size: 25px;
+    letter-spacing: 7px;
+  }
+
+  .title h1 {
+    font-size: 14px;
+    letter-spacing: 4px;
+  }
+
+  .menu-page {
+    gap: 14px;
+    padding: 0 8px 32px;
+    margin-bottom: 22px;
+  }
+
+  .card-title {
+    min-height: 35px;
+    font-size: 17px;
+  }
+
+  .price-header,
+  .menu-item {
+    grid-template-columns: minmax(0, 1fr) 58px;
+  }
+
+  .menu-item {
+    min-height: 32px;
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+
+  .menu-item > span:last-child {
+    font-size: 17px;
+  }
 }
 
-@media (max-width: 650px) {
-  .menu-grid {
+/* موبايل */
+@media (max-width: 480px) {
+  body {
+    padding: 12px 6px 22px;
+  }
+
+  .title {
+    padding-right: 3px;
+    padding-left: 3px;
+  }
+
+  .menu-page {
     grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 0 3px 25px;
+    margin-bottom: 18px;
+  }
+
+  .menu-col {
+    gap: 13px;
+  }
+
+  .card-title {
+    min-height: 38px;
+    font-size: 18px;
+  }
+
+  .price-header,
+  .menu-item {
+    grid-template-columns: minmax(0, 1fr) 64px;
+  }
+
+  .menu-item {
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+
+  .menu-item > span:last-child {
+    font-size: 18px;
+  }
+
+  .footer-note {
+    margin-right: 5px;
+    margin-left: 5px;
   }
 }
