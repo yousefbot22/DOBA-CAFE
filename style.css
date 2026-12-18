@@ -351,3 +351,24 @@ body {
     margin-left: 5px;
   }
 }
+
+/* ملء العمودين بالكامل من غير فراغات تحت العمود الأقصر */
+@media (min-width: 481px) {
+  .menu-page {
+    align-items: stretch;
+  }
+
+  .menu-col {
+    height: 100%;
+  }
+
+  .section {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-item {
+    flex: 1 1 auto;
+  }
+}

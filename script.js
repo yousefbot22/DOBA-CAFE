@@ -1,6 +1,6 @@
 // script.js — تأثيرات خفيفة
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('☕ DOBA CAFE • منيو بألوان دافئة');
+  console.log('DOBA CAFE • منيو بألوان دافئة');
 
   // ظهور تدريجي لكروت الأقسام
   const sections = document.querySelectorAll('.section');
